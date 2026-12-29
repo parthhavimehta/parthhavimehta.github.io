@@ -557,8 +557,20 @@ class Component extends DCLogic {
         const c = document.createElement('canvas');
         c.width = vp.width; c.height = vp.height;
         c.style.cssText = 'width:' + W + 'px;height:' + (W * base.height / base.width) + 'px;display:block;border-radius:6px;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.35)';
-        box.appendChild(c);
+        const wrap = document.createElement('div');
+        wrap.style.cssText = 'position:relative;width:' + W + 'px';
+        wrap.appendChild(c); box.appendChild(wrap);
         await page.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise;
+        const cssVp = page.getViewport({ scale: W / base.width });
+        for (const an of await page.getAnnotations()) {
+          if (an.subtype !== 'Link' || !an.url || !/^(https?:|mailto:|tel:)/.test(an.url)) continue;
+          const [x1, y1, x2, y2] = cssVp.convertToViewportRectangle(an.rect);
+          const a = document.createElement('a');
+          a.href = an.url; if (/^https?:/.test(an.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+          a.setAttribute('aria-label', an.url);
+          a.style.cssText = 'position:absolute;left:' + Math.min(x1, x2) + 'px;top:' + Math.min(y1, y2) + 'px;width:' + Math.abs(x2 - x1) + 'px;height:' + Math.abs(y2 - y1) + 'px;cursor:pointer';
+          wrap.appendChild(a);
+        }
       }
     } catch (err) {
       box.innerHTML = '<span style="font-family:monospace;font-size:12px;color:rgb(166,165,157);padding:40px 0">Couldn\u2019t load the preview — use Download.</span>';
