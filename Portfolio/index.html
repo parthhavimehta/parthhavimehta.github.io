@@ -292,30 +292,35 @@ a:hover{color:rgb(255,255,255);}
   <div style="position:relative;z-index:1;box-sizing:border-box;width:100%;padding:16px 16px 40px;display:flex;flex-direction:column;gap:28px;">
     <div style="display:flex;flex-direction:column;gap:4px;">
     <div style="position:relative;display:flex;flex-direction:column;gap:28px;">
-      <div style="position:relative;min-height:210px;display:flex;align-items:center;">
-        <div style="position:relative;z-index:1;width:250px;box-sizing:border-box;border-radius:22px;background:rgb(27,27,27);box-shadow:0 12px 32px rgba(0,0,0,0.35);padding:14px;display:flex;flex-direction:row;align-items:center;gap:12px;">
-          <img src="uploads/pattern_portraits_slideshow_0-8s.gif" alt="Parthhavi Mehta" width="76" height="76" style="width:76px;height:76px;flex-shrink:0;border-radius:50%;object-fit:cover;display:block;">
-          <div style="min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;">
-            <span style="font-size:14px;line-height:20px;color:rgb(153,153,153);"><span style="font-weight:700;font-size:16.5px;color:rgb(255,255,255);">Parthhavi Mehta</span> <span aria-hidden="true" style="display:inline-block;width:3px;height:3px;border-radius:50%;background:rgb(153,153,153);vertical-align:middle;margin:0 3px;"></span> Product Designer</span>
-            <div style="display:flex;gap:5px;align-items:center;font-family:'SUSE Mono',monospace;font-size:10.5px;line-height:15px;color:rgb(153,153,153);white-space:nowrap;"><span>Mumbai</span><span aria-hidden="true" style="width:3px;height:3px;border-radius:50%;background:rgb(153,153,153);"></span><span>{{ clock }}</span></div>
+      <div style="position:relative;display:flex;flex-direction:row;align-items:center;gap:10px;">
+        <div style="position:relative;z-index:1;flex:0 0 auto;width:min(168px, 46%);box-sizing:border-box;border-radius:22px;background:rgb(27,27,27);box-shadow:0 12px 32px rgba(0,0,0,0.35);padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;">
+          <img src="uploads/pattern_portraits_slideshow_0-8s.gif" alt="Parthhavi Mehta" width="96" height="96" style="width:96px;height:96px;flex-shrink:0;border-radius:50%;object-fit:cover;display:block;">
+          <div style="min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <span style="font-weight:700;font-size:16.5px;line-height:21px;color:rgb(255,255,255);white-space:nowrap;">Parthhavi Mehta</span>
+            <span style="font-size:14px;line-height:19px;color:rgb(153,153,153);">Product Designer</span>
+            <div style="margin-top:5px;display:flex;gap:5px;align-items:center;font-family:'SUSE Mono',monospace;font-size:10.5px;line-height:15px;color:rgb(153,153,153);white-space:nowrap;"><span>Mumbai</span><span aria-hidden="true" style="width:3px;height:3px;border-radius:50%;background:rgb(153,153,153);"></span><span>{{ clock }}</span></div>
           </div>
         </div>
+        <div style="position:relative;flex:1 1 auto;min-width:0;display:flex;justify-content:center;align-items:center;">
         <sc-if value="{{ isWork }}" hint-placeholder-val="{{ true }}">
-        <div style="position:absolute;top:0;right:-50px;width:210px;height:210px;">
-          <svg width="210" height="210" viewBox="0 0 183 183" style="display:block;overflow:visible;">
+        <div style="position:relative;width:100%;max-width:200px;aspect-ratio:1/1;">
+          <svg viewBox="-8 -8 199 199" style="display:block;width:100%;height:100%;overflow:visible;">
             <defs><path id="ring-m" d="M91.5 91.5 m-84 0 a84 84 0 1 1 168 0 a84 84 0 1 1 -168 0"></path></defs>
             <g>
               <sc-if value="{{ spin }}" hint-placeholder-val="{{ true }}"><animateTransform attributeName="transform" type="rotate" from="0 91.5 91.5" to="360 91.5 91.5" dur="18s" repeatCount="indefinite"></animateTransform></sc-if>
               <text font-family="SUSE Mono, monospace" font-weight="600" font-size="21" fill="rgb(143,230,163)" dominant-baseline="central"><textPath href="#ring-m" textLength="527" lengthAdjust="spacing">OPEN TO WORK • OPEN TO WORK • OPEN TO WORK •</textPath></text>
             </g>
           </svg>
-          <a href="assets/Parthhavi-Mehta-Resume.pdf" onClick="{{ openResume }}" style="position:absolute;left:72px;top:91px;width:98px;height:28px;box-sizing:border-box;border-radius:14px;background:rgb(18,18,18);box-shadow:inset 0 0 0 1px rgba(143,230,163,0.302);display:flex;gap:6px;justify-content:center;align-items:center;font-family:Inter,sans-serif;font-weight:500;font-size:11px;white-space:nowrap;color:rgb(244,244,244);cursor:pointer;">View Resume<svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="rgb(143,230,163)" stroke-width="1.2"><path d="M1 9 L9 1 M3 1 H9 V7"></path></svg></a>
+          <a href="assets/Parthhavi-Mehta-Resume.pdf" onClick="{{ openResume }}" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:98px;height:28px;box-sizing:border-box;border-radius:14px;background:rgb(18,18,18);box-shadow:inset 0 0 0 1px rgba(143,230,163,0.302);display:flex;gap:6px;justify-content:center;align-items:center;font-family:Inter,sans-serif;font-weight:500;font-size:11px;white-space:nowrap;color:rgb(244,244,244);cursor:pointer;">View Resume<svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="rgb(143,230,163)" stroke-width="1.2"><path d="M1 9 L9 1 M3 1 H9 V7"></path></svg></a>
+          <div style="position:absolute;left:-14px;bottom:-14px;z-index:11;"><button type="button" aria-label="Psst, a hint" onClick="{{ mS3 }}" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;margin:0;border:0;background:none;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent;"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 32 32"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="2.4s" repeatCount="indefinite"></animate></path></svg></button><sc-if value="{{ s3Show }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:30px;bottom:24px;z-index:12;pointer-events:none;transform-origin:left bottom;animation:pl-pop .35s cubic-bezier(.3,1.6,.5,1) both;"><div style="position:relative;transform:rotate(-4deg);padding:6px 12px 7px;border-radius:16px;border-bottom-left-radius:4px;background:rgb(253,139,196);font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:19px;color:rgb(255,255,255);white-space:nowrap;box-shadow:0 6px 16px rgba(253,139,196,0.25);">psst… try the star below</div></div></sc-if></div>
         </div>
         </sc-if>
+        </div>
       </div>
-      <span style="font-weight:700;font-size:clamp(28px, 8.6vw, 44px);line-height:1.1;color:{{ h1C }};">A Product Designer <span style="font-weight:400;font-size:0.45em;color:{{ whoC }};white-space:nowrap;">who loves</span></span>
+      <span style="font-weight:700;font-size:clamp(28px, 8.6vw, 44px);line-height:1.1;color:{{ h1C }};">A Product Designer <span style="font-weight:400;font-size:0.45em;color:{{ whoC }};white-space:nowrap;">who loves</span><span style="position:relative;display:inline-block;vertical-align:middle;margin-left:2px;"><button type="button" aria-label="Psst, a hint" onClick="{{ mS1 }}" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;margin:0;border:0;background:none;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent;"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 32 32"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="1.2s" repeatCount="indefinite"></animate></path></svg></button><sc-if value="{{ s1Show }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;right:22px;bottom:30px;z-index:12;pointer-events:none;transform-origin:right bottom;animation:pl-pop .35s cubic-bezier(.3,1.6,.5,1) both;"><div style="position:relative;transform:rotate(3deg);padding:6px 12px 7px;border-radius:16px;border-bottom-right-radius:4px;background:rgb(253,139,196);font-family:'Caveat',cursive;font-weight:700;font-size:20px;line-height:19px;color:rgb(255,255,255);white-space:nowrap;box-shadow:0 6px 16px rgba(253,139,196,0.25);">psst… try the star below</div></div></sc-if></span></span>
     </div>
       <span style="font-weight:700;font-size:clamp(28px, 8.6vw, 44px);line-height:1.15;color:{{ rootBg }};-webkit-text-stroke:1.2px {{ h1C }};">all things print &amp; pixel.</span>
+      <sc-if value="{{ isWork }}" hint-placeholder-val="{{ true }}"><div style="position:relative;display:flex;justify-content:flex-end;align-items:center;gap:6px;margin-top:6px;margin-bottom:-14px;"><span style="font-family:'Caveat',cursive;font-weight:700;font-size:20px;color:rgb(253,139,196);">tap me</span><button type="button" aria-label="Open my travel photos" onClick="{{ toggleGallery }}" style="position:relative;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;margin:0;border:0;background:none;cursor:pointer;vertical-align:middle;-webkit-tap-highlight-color:transparent;margin-right:-8px;"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 32 32"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="0s" repeatCount="indefinite"></animate></path></svg></button></div></sc-if>
     </div>
 
     <div role="tablist" aria-label="Portfolio mode" style="position:relative;height:56px;box-sizing:border-box;padding:5px;border-radius:100px;background:rgb(27,27,27);box-shadow:inset 0 0 0 1px {{ pillRing }};display:flex;">
@@ -577,7 +582,7 @@ class Component extends DCLogic {
       console.warn(err);
     }
   }
-  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.galT); window.removeEventListener('resize', this.onVw); clearTimeout(this.twT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.galT); clearTimeout(this.mStT); window.removeEventListener('resize', this.onVw); clearTimeout(this.twT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
   renderVals() {
     let clock = '15:43:00 IST';
     if ((this.props.liveClock ?? true) && this.state.now) {
@@ -681,7 +686,7 @@ class Component extends DCLogic {
       s1Show: this.state.star === 1, s2Show: this.state.star === 2 && !this.state.galleryOpen, s3Show: this.state.star === 3,
       s1On: () => this.setState({ star: 1 }), s2On: () => { this.setState({ star: 2 }); clearTimeout(this.galT); this.galT = setTimeout(() => { if (!this.state.galleryOpen) this.setState({ galleryOpen: true, galleryY: null }); }, 2000); },
       s2Off: () => { clearTimeout(this.galT); this.setState({ star: 0 }); }, s3On: () => this.setState({ star: 3 }),
-      starOff: () => this.setState({ star: 0 }),
+      starOff: () => this.setState({ star: 0 }), mS1: () => { clearTimeout(this.mStT); this.setState({ star: 1 }); this.mStT = setTimeout(() => this.setState({ star: 0 }), 2500); }, mS3: () => { clearTimeout(this.mStT); this.setState({ star: 3 }); this.mStT = setTimeout(() => this.setState({ star: 0 }), 2500); },
       toggleGallery: () => { clearTimeout(this.galT); this.setState(s => ({ galleryOpen: !s.galleryOpen, galleryY: null })); },
       closeGallery: () => this.setState({ galleryOpen: false }),
       prev: () => this.setState({ idx: (idx + N - 1) % N }),
