@@ -105,7 +105,9 @@
   var open = null;
   function close() {
     if (!open) return; var o = open; open = null;
-    o.card.animate([{ opacity: 1, transform: o.tf }, { opacity: 0, transform: o.tf + ' scale(.9)' }], { duration: 180, easing: 'ease-in' }).onfinish = function () { o.wrap.remove(); };
+    o.wrap.removeAttribute('data-ace-open'); o.wrap.style.background = 'transparent';
+    o.card.animate([{ opacity: 1, transform: o.tf }, { opacity: 0, transform: o.tf + ' scale(.9)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' });
+    setTimeout(function () { o.wrap.remove(); }, 400);
   }
   function show() {
     if (open) return close();
@@ -120,7 +122,9 @@
     wrap.setAttribute('data-ace-open', '');
     wrap.appendChild(card); document.body.appendChild(wrap);
     card.animate([{ opacity: 0, transform: 'rotate(-12deg) scale(.6) translateY(30px)' }, { opacity: 1, transform: 'rotate(1deg) scale(1.04)', offset: .7 }, { opacity: 1, transform: tf }], { duration: 450, easing: 'cubic-bezier(.3,1.4,.5,1)' });
-    wrap.addEventListener('click', close);
+    var outside = function (e) { if (!card.contains(e.target)) { e.preventDefault(); close(); } };
+    if (window.PointerEvent) wrap.addEventListener('pointerup', outside); else { wrap.addEventListener('touchend', outside); wrap.addEventListener('click', outside); }
+    wrap.addEventListener('click', function (e) { e.stopPropagation(); });
     open = { wrap: wrap, card: card, tf: tf };
   }
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ace-polaroid]'); if (t) { e.preventDefault(); show(); } }, true);
