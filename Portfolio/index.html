@@ -113,7 +113,7 @@ a:hover{color:rgb(255,255,255);}
     </button>
   </div>
 
-  <svg width="32" height="32" viewBox="0 0 32 32" style="position:absolute;left:833px;top:439px;cursor:pointer;z-index:11;" onClick="{{ toggleGallery }}" onMouseEnter="{{ s2On }}" onMouseLeave="{{ starOff }}"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="0s" repeatCount="indefinite"></animate></path></svg>
+  <svg width="32" height="32" viewBox="0 0 32 32" style="position:absolute;left:833px;top:439px;cursor:pointer;z-index:11;" onClick="{{ toggleGallery }}" onMouseEnter="{{ s2On }}" onMouseLeave="{{ s2Off }}"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="0s" repeatCount="indefinite"></animate></path></svg>
   <sc-if value="{{ s2Show }}" hint-placeholder-val="{{ false }}"><div style="position:absolute;left:863px;top:409px;z-index:12;pointer-events:none;transform-origin:left bottom;animation:pl-pop .35s cubic-bezier(.3,1.6,.5,1) both;"><div style="position:relative;transform:rotate(-4deg);padding:7px 14px 8px;border-radius:18px 18px 18px 4px;background:rgb(253,139,196);font-family:'Caveat',cursive;font-weight:700;font-size:22px;line-height:20px;color:rgb(255,255,255);white-space:nowrap;box-shadow:0 6px 16px rgba(253,139,196,0.25);">view me!<div style="position:absolute;left:4px;bottom:-5px;width:10px;height:10px;border-radius:50%;background:rgb(253,139,196);"></div><div style="position:absolute;left:-2px;bottom:-11px;width:5px;height:5px;border-radius:50%;background:rgb(253,139,196);"></div></div></div></sc-if>
   <svg width="32" height="32" viewBox="0 0 32 32" style="position:absolute;left:1232px;top:103px;"><path d="M 16 0 L 20 9.667 C 20.444 10.778 21.222 11.556 22.333 12 L 32 16 L 22.333 20 C 21.222 20.444 20.444 21.222 20 22.333 L 16 32 L 12 22.333 C 11.556 21.222 10.778 20.444 9.667 20 L 0 16 L 9.667 12 C 10.778 11.556 11.556 10.778 12 9.667 L 16 0 Z" fill="rgb(243,233,168)" fill-rule="evenodd"><animate attributeName="opacity" values="1;0;1" keyTimes="0;0.9;0.98" calcMode="discrete" dur="3.6s" begin="1.2s" repeatCount="indefinite"></animate></path></svg>
   <div onMouseEnter="{{ s1On }}" onMouseLeave="{{ starOff }}" style="position:absolute;left:1226px;top:97px;width:44px;height:44px;z-index:11;"></div>
@@ -577,7 +577,7 @@ class Component extends DCLogic {
       console.warn(err);
     }
   }
-  componentWillUnmount() { clearInterval(this.t); window.removeEventListener('resize', this.onVw); clearTimeout(this.twT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.galT); window.removeEventListener('resize', this.onVw); clearTimeout(this.twT); window.removeEventListener('keydown', this.onKey); window.removeEventListener('scroll', this.onScroll, true); window.removeEventListener('resize', this.onScroll); }
   renderVals() {
     let clock = '15:43:00 IST';
     if ((this.props.liveClock ?? true) && this.state.now) {
@@ -679,9 +679,10 @@ class Component extends DCLogic {
       closeResume: () => this.setState({ resumeOpen: false }),
       galleryOpen: !!this.state.galleryOpen,
       s1Show: this.state.star === 1, s2Show: this.state.star === 2 && !this.state.galleryOpen, s3Show: this.state.star === 3,
-      s1On: () => this.setState({ star: 1 }), s2On: () => this.setState({ star: 2 }), s3On: () => this.setState({ star: 3 }),
+      s1On: () => this.setState({ star: 1 }), s2On: () => { this.setState({ star: 2 }); clearTimeout(this.galT); this.galT = setTimeout(() => { if (!this.state.galleryOpen) this.setState({ galleryOpen: true, galleryY: null }); }, 2000); },
+      s2Off: () => { clearTimeout(this.galT); this.setState({ star: 0 }); }, s3On: () => this.setState({ star: 3 }),
       starOff: () => this.setState({ star: 0 }),
-      toggleGallery: () => this.setState(s => ({ galleryOpen: !s.galleryOpen, galleryY: null })),
+      toggleGallery: () => { clearTimeout(this.galT); this.setState(s => ({ galleryOpen: !s.galleryOpen, galleryY: null })); },
       closeGallery: () => this.setState({ galleryOpen: false }),
       prev: () => this.setState({ idx: (idx + N - 1) % N }),
       next: () => this.setState({ idx: (idx + 1) % N }),
