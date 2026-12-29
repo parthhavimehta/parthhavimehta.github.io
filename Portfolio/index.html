@@ -131,16 +131,22 @@
 (function () {
   var desk = function () { return window.matchMedia && matchMedia('(hover: hover) and (min-width: 768px)').matches; };
   // hover the dog star for 1.5s to open the polaroid
-  var aceT = null;
+  var aceT = null, aceB = null;
   document.addEventListener('mouseover', function (e) {
     var t = e.target.closest && e.target.closest('[data-ace-polaroid]');
     if (!t || !desk() || (e.relatedTarget && t.contains(e.relatedTarget))) return;
     clearTimeout(aceT);
-    aceT = setTimeout(function () { if (!document.querySelector('[data-ace-open]')) t.click(); }, 1500);
+    if (aceB) aceB.remove();
+    var r = t.getBoundingClientRect();
+    aceB = document.createElement('div'); aceB.textContent = 'view me!'; aceB.setAttribute('aria-hidden', 'true');
+    aceB.setAttribute('style', 'position:fixed;z-index:50;pointer-events:none;left:' + (r.right + 2) + 'px;top:' + (r.top - 26) + 'px;padding:5px 12px 6px;border-radius:16px 16px 16px 4px;background:rgb(253,139,196);color:#fff;font-family:Caveat,cursive;font-weight:700;font-size:20px;line-height:18px;white-space:nowrap;transform:rotate(-4deg);box-shadow:0 6px 16px rgba(253,139,196,0.25);');
+    document.body.appendChild(aceB);
+    aceB.animate([{ opacity: 0, transform: 'rotate(-4deg) scale(.7)' }, { opacity: 1, transform: 'rotate(-4deg) scale(1)' }], { duration: 300, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+    aceT = setTimeout(function () { if (aceB) { aceB.remove(); aceB = null; } if (!document.querySelector('[data-ace-open]')) t.click(); }, 1500);
   }, true);
   document.addEventListener('mouseout', function (e) {
     var t = e.target.closest && e.target.closest('[data-ace-polaroid]');
-    if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) clearTimeout(aceT);
+    if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) { clearTimeout(aceT); if (aceB) { aceB.remove(); aceB = null; } }
   }, true);
   // every few seconds, a faint "view me" next to one of the stars
   var i = 0, hovering = null;
