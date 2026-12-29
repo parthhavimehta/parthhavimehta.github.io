@@ -432,9 +432,9 @@ a:hover{color:rgb(255,255,255);}
       </div>
     </div>
     <div style="position:relative;height:220px;align-self:stretch;flex-shrink:0;overflow:hidden;border-radius:10px;background:rgb(36,36,35);touch-action:pan-y;cursor:pointer;" onPointerDown="{{ dragStart }}" onPointerUp="{{ dragEnd }}">
-      <div style="position:absolute;left:0;top:0;height:100%;width:600%;display:flex;transform:{{ trackX }};transition:transform .45s cubic-bezier(.2,.7,.2,1);">
+      <div style="position:absolute;left:0;top:0;height:100%;width:900%;display:flex;transform:{{ trackX }};transition:transform .45s cubic-bezier(.2,.7,.2,1);">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="0">
-          <div role="img" aria-label="{{ p.label }}" style="width:16.6667%;height:100%;flex-shrink:0;background-image:{{ p.bg }};background-size:cover;background-position:center;transform:scaleX(-1);"></div>
+          <div role="img" aria-label="{{ p.label }}" style="width:11.1111%;height:100%;flex-shrink:0;background-image:{{ p.bg }};background-size:cover;background-position:center 35%;"></div>
         </sc-for>
       </div>
       <div style="position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px rgb(56,56,53);pointer-events:none;"></div>
@@ -447,7 +447,7 @@ a:hover{color:rgb(255,255,255);}
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgb(244,241,232)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4 L10 8 L6 12"></path></svg>
         </div>
       </div>
-      <div style="position:absolute;left:117.5px;top:204px;width:61px;height:4px;display:flex;gap:5px;align-items:center;pointer-events:none;">
+      <div style="position:absolute;left:0;right:0;top:204px;height:4px;display:flex;gap:5px;align-items:center;justify-content:center;pointer-events:none;">
         <sc-for list="{{ photos }}" as="p" hint-placeholder-count="6">
           <div style="width:{{ p.dotW }};height:4px;border-radius:100px;background:{{ p.dotBg }};flex-shrink:0;transition:width .2s;"></div>
         </sc-for>
@@ -460,7 +460,7 @@ a:hover{color:rgb(255,255,255);}
     <div style="height:44px;align-self:stretch;flex-shrink:0;display:flex;gap:5px;align-items:flex-start;overflow:hidden;">
       <sc-for list="{{ photos }}" as="p" hint-placeholder-count="0">
         <div onClick="{{ p.select }}" style="position:relative;width:{{ p.thumbW }};height:44px;flex-shrink:0;border-radius:6px;overflow:hidden;background:rgb(36,36,35);cursor:pointer;">
-          <div style="position:absolute;inset:0;background-image:{{ p.bg }};background-size:cover;background-position:center;transform:scaleX(-1);opacity:{{ p.thumbOp }};transition:opacity .2s;"></div>
+          <div style="position:absolute;inset:0;background-image:{{ p.bg }};background-size:cover;background-position:center 30%;opacity:{{ p.thumbOp }};transition:opacity .2s;"></div>
           <div style="position:absolute;inset:0;border-radius:6px;box-shadow:{{ p.ring }};pointer-events:none;"></div>
         </div>
       </sc-for>
@@ -579,15 +579,15 @@ class Component extends DCLogic {
         ...[0, 1].flatMap(r => items.flatMap((t, i) => [h('span', { key: r + 't' + i }, t), dot(r + 'd' + i)])));
       this.marquee = h('div', { style: { display: 'flex', width: 'max-content', height: 32, alignItems: 'center', fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: 24, lineHeight: '32px', color: 'rgb(255,255,255)', whiteSpace: 'nowrap', animation: 'pl-marquee 30s linear infinite' } }, group('a'), group('b'));
     }
-    const N = 6, idx = this.state.idx ?? 0;
-    const captions = ['Aurora Borealis in Tromsø, Norway', '', '', '', '', ''];
-    const srcs = ['uploads/pasted-1794544274246-0.png', 'uploads/pasted-1794544281357-0.png', 'uploads/pasted-1794544289192-0.png', 'uploads/pasted-1794544293408-0.png', 'uploads/pasted-1794544301028-0.png', 'uploads/pasted-1794544307648-0.png'];
+    const N = 9, idx = this.state.idx ?? 0;
+    const captions = ['Aurora Borealis in Tromsø, Norway', '', '', '', '', '', '', '', ''];
+    const srcs = ['assets/travel/travel-01.jpg', 'assets/travel/travel-02.jpg', 'assets/travel/travel-03.jpg', 'assets/travel/travel-04.jpg', 'assets/travel/travel-05.jpg', 'assets/travel/travel-06.jpg', 'assets/travel/travel-07.jpg', 'assets/travel/travel-08.jpg', 'assets/travel/travel-09.jpg'];
     const pad = n => String(n).padStart(2, '0');
     const photos = Array.from({ length: N }, (_, i) => ({
       id: 'travel-' + (i + 1), label: 'Travel photo ' + pad(i + 1), num: pad(i + 1),
       display: i === idx ? 'block' : 'none',
       dotW: i === idx ? '16px' : '4px', dotBg: i === idx ? 'rgb(238,231,156)' : 'rgba(119,122,112,0.4)',
-      thumbW: i === 0 ? '46.83px' : '44.83px',
+      thumbW: 'calc((100% - ' + ((N - 1) * 5) + 'px) / ' + N + ')',
       ring: i === idx ? 'inset 0 0 0 1px rgb(238,231,156)' : 'none',
       src: srcs[i], bg: 'url("' + srcs[i] + '")', thumbOp: i === idx ? 1 : 0.55,
       select: () => this.setState({ idx: i })
