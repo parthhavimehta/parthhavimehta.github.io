@@ -601,7 +601,7 @@ class Component extends DCLogic {
       dotW: i === idx ? '16px' : '4px', dotBg: i === idx ? 'rgb(238,231,156)' : 'rgba(119,122,112,0.4)',
       thumbW: 'calc((100% - ' + ((N - 1) * 5) + 'px) / ' + N + ')',
       ring: i === idx ? 'inset 0 0 0 1px rgb(238,231,156)' : 'none',
-      src: srcs[i], bg: 'url("' + srcs[i] + '")', bgPos: i === 0 ? 'center 78%' : 'center 35%', thumbOp: i === idx ? 1 : 0.55,
+      src: srcs[i], bg: 'url("' + srcs[i] + '")', bgPos: ['center 66%', 'center 35%', 'center 35%', 'center 22%', 'center 35%', 'center 35%'][i] || 'center 35%', thumbOp: i === idx ? 1 : 0.55,
       select: () => this.setState({ idx: i })
     }));
     const isPlay = this.mode() === 'play', isWork = !isPlay;
