@@ -592,7 +592,7 @@ class Component extends DCLogic {
       this.marquee = h('div', { style: { display: 'flex', width: 'max-content', height: 32, alignItems: 'center', fontFamily: "'Cabinet Grotesk',sans-serif", fontSize: 24, lineHeight: '32px', color: 'rgb(255,255,255)', whiteSpace: 'nowrap', animation: 'pl-marquee 30s linear infinite' } }, group('a'), group('b'));
     }
     const N = 6, idx = this.state.idx ?? 0;
-    const captions = ['Aurora Borealis in Tromsø, Norway', 'Golden hour sunset over SFO in a Piper plane', 'Hiking along the fjords in Tromsø, Norway', 'Solo traveling in Sóller, Mallorca', 'A Sevillian dream in blue and gold', 'In the Gardens of Dorne (Royal Alcázar, Seville)'];
+    const captions = ['Aurora Borealis in Tromsø, Norway', 'Golden hour sunset over SFO in a Piper plane', 'Hiking along the fjords in Tromsø, Norway', 'Solo traveling in Sóller, Mallorca', 'Plaza de España, Sevilla, Spain', 'In the Gardens of Dorne (Royal Alcázar, Seville)'];
     const srcs = ['assets/travel/travel-01.jpg', 'assets/travel/travel-02.jpg', 'assets/travel/travel-03.jpg', 'assets/travel/travel-04.jpg', 'assets/travel/travel-05.jpg', 'assets/travel/travel-06.jpg'];
     const pad = n => String(n).padStart(2, '0');
     const photos = Array.from({ length: N }, (_, i) => ({
