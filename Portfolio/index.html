@@ -117,6 +117,7 @@
     card.setAttribute('style', 'margin:0;width:min(300px,78vw);box-sizing:border-box;background:#fff;padding:14px 14px 0;border-radius:4px;box-shadow:0 18px 40px rgba(0,0,0,.4);transform:' + tf + ';cursor:default;');
     card.innerHTML = '<img src="assets/ace.jpg" alt="Ace, a golden retriever, sniffing the camera" style="display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center 55%;background:#eee;">' +
       '<figcaption style="padding:12px 4px 16px;text-align:center;font-family:Caveat,cursive;font-weight:700;font-size:23px;line-height:24px;color:#2a2a2a;">Here’s a cute photo of my 5-year-old dog Ace</figcaption>';
+    wrap.setAttribute('data-ace-open', '');
     wrap.appendChild(card); document.body.appendChild(wrap);
     card.animate([{ opacity: 0, transform: 'rotate(-12deg) scale(.6) translateY(30px)' }, { opacity: 1, transform: 'rotate(1deg) scale(1.04)', offset: .7 }, { opacity: 1, transform: tf }], { duration: 450, easing: 'cubic-bezier(.3,1.4,.5,1)' });
     wrap.addEventListener('click', close);
@@ -124,6 +125,44 @@
   }
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ace-polaroid]'); if (t) { e.preventDefault(); show(); } }, true);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
+</script>
+<script>
+(function () {
+  var desk = function () { return window.matchMedia && matchMedia('(hover: hover) and (min-width: 768px)').matches; };
+  // hover the dog star for 1.5s to open the polaroid
+  var aceT = null;
+  document.addEventListener('mouseover', function (e) {
+    var t = e.target.closest && e.target.closest('[data-ace-polaroid]');
+    if (!t || !desk() || (e.relatedTarget && t.contains(e.relatedTarget))) return;
+    clearTimeout(aceT);
+    aceT = setTimeout(function () { if (!document.querySelector('[data-ace-open]')) t.click(); }, 1500);
+  }, true);
+  document.addEventListener('mouseout', function (e) {
+    var t = e.target.closest && e.target.closest('[data-ace-polaroid]');
+    if (t && !(e.relatedTarget && t.contains(e.relatedTarget))) clearTimeout(aceT);
+  }, true);
+  // every few seconds, a faint "view me" next to one of the stars
+  var i = 0, hovering = null;
+  document.addEventListener('mouseover', function (e) { hovering = e.target; }, true);
+  function stars() {
+    var list = [document.querySelector('div[data-tool-burst]'), document.querySelector('div[data-ace-polaroid]')];
+    var g = [].slice.call(document.querySelectorAll('svg[width="32"][height="32"]')).filter(function (s) { return /left:\s*833px/.test(s.getAttribute('style') || ''); })[0];
+    if (g) list.push(g);
+    return list.filter(function (el) { var r = el && el.getBoundingClientRect(); return r && r.width && r.bottom > 0 && r.top < innerHeight; });
+  }
+  setInterval(function () {
+    if (!desk() || document.hidden || document.querySelector('[data-ace-open]')) return;
+    var s = stars(); if (!s.length) return;
+    var el = s[i++ % s.length];
+    if (hovering && el.contains(hovering)) return;
+    var r = el.getBoundingClientRect();
+    var b = document.createElement('div');
+    b.textContent = 'view me!'; b.setAttribute('aria-hidden', 'true');
+    b.setAttribute('style', 'position:fixed;z-index:50;pointer-events:none;left:' + (r.right + 2) + 'px;top:' + (r.top - 26) + 'px;padding:5px 12px 6px;border-radius:16px 16px 16px 4px;background:rgb(253,139,196);color:#fff;font-family:Caveat,cursive;font-weight:700;font-size:20px;line-height:18px;white-space:nowrap;transform:rotate(-4deg);');
+    document.body.appendChild(b);
+    b.animate([{ opacity: 0, transform: 'rotate(-4deg) translateY(4px)' }, { opacity: .55, transform: 'rotate(-4deg)', offset: .2 }, { opacity: .55, transform: 'rotate(-4deg)', offset: .75 }, { opacity: 0, transform: 'rotate(-4deg) translateY(-4px)' }], { duration: 2400, easing: 'ease-out' }).onfinish = function () { b.remove(); };
+  }, 4000);
 })();
 </script>
 <script src="./image-slot.js"></script>
