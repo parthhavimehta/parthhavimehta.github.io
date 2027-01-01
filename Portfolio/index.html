@@ -188,7 +188,7 @@ a:hover{color:rgb(255,255,255);}
 @keyframes pl-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 </style>
 </helmet>
-<div data-screen-label="Landing" onMouseMove="{{ moveCursor }}" style="position:relative;width:{{ rootW }};height:{{ rootH }};overflow:clip;background:{{ rootBg }};font-family:'Cabinet Grotesk',sans-serif;transition:background .4s ease;">
+<div data-screen-label="Landing" onMouseMove="{{ moveCursor }}" style="position:relative;width:{{ rootW }};height:{{ rootH }};min-height:100vh;overflow:clip;background:{{ rootBg }};font-family:'Cabinet Grotesk',sans-serif;transition:background .4s ease;">
   <div aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;background-image:{{ gridBg }};background-size:66.5px 66.5px;background-position:17.5px 22.25px;pointer-events:none;"></div>
   <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
   <div style="position:absolute;left:0;top:0;width:328px;height:100%;z-index:20;pointer-events:none;">
@@ -754,8 +754,8 @@ class Component extends DCLogic {
     return {
       isWork, isPlay, playTiles,
       isMobile, isDesktop,
-      rootW: isMobile ? '100%' : '1436px',
-      rootH: isMobile ? 'auto' : (isPlay ? '1006px' : '1303px'),
+      rootW: isMobile ? '100%' : 'max(1436px, 100%)',
+      rootH: isMobile ? 'auto' : (isPlay ? 'max(1006px, 100vh)' : 'max(1303px, 100vh)'),
       mThumbLeft: isPlay ? '50%' : '5px',
       galleryScale: isMobile ? 'scale(1)' : 'scale(1.15)',
       mPolaroids: [
